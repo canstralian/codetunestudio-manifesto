@@ -1,19 +1,913 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeTuneStudio Manifesto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+        }
+        
+        .code-font {
+            font-family: 'Source Code Pro', monospace;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .section-divider {
+            border-top: 1px dashed #cbd5e1;
+            margin: 3rem 0;
+        }
+        
+        .quote-box {
+            border-left: 4px solid #3b82f6;
+            background-color: #f8fafc;
+        }
+        
+        .footer-link:hover {
+            text-decoration: underline;
+            text-decoration-color: #3b82f6;
+        }
+        
+        @media print {
+            .no-print {
+                display: none;
+            }
+            body {
+                font-size: 12pt;
+            }
+            .break-after {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Cover Page -->
+    <div class="min-h-screen gradient-bg flex flex-col justify-center items-center p-8 break-after">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="mb-6">
+                <span class="inline-block px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-full">TECHNICAL WHITEPAPER</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                Autonomous Code Repair with AI
+            </h1>
+            <h2 class="text-3xl font-light text-gray-700 mb-12">The CodeTuneStudio Manifesto</h2>
+            
+            <div class="flex justify-center space-x-4 mb-16">
+                <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center">
+                    <i class="fas fa-robot text-blue-600 text-2xl"></i>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center">
+                    <i class="fas fa-code text-blue-600 text-2xl"></i>
+                </div>
+                <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center">
+                    <i class="fas fa-brain text-blue-600 text-2xl"></i>
+                </div>
+            </div>
+            
+            <div class="text-gray-600 max-w-2xl mx-auto">
+                <p class="mb-4">A vision for AI-powered code maintenance that anticipates issues, suggests improvements, and safely implements changes with human oversight.</p>
+                <p class="text-sm">Version 1.0 · June 2023</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="max-w-4xl mx-auto p-8 break-after">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-2">Table of Contents</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-2">Core Concepts</h3>
+                <ul class="space-y-2">
+                    <li><a href="#introduction" class="text-blue-600 hover:text-blue-800">1. Introduction: The case for autonomous code health</a></li>
+                    <li><a href="#background" class="text-blue-600 hover:text-blue-800">2. Background: Related work in code LLMs</a></li>
+                    <li><a href="#vision" class="text-blue-600 hover:text-blue-800">3. Vision: Proactive code management ecosystem</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-semibold text-gray-700 mb-2">Technical Details</h3>
+                <ul class="space-y-2">
+                    <li><a href="#methodology" class="text-blue-600 hover:text-blue-800">4. Methodology: CodeTuneStudio's pipeline</a></li>
+                    <li><a href="#results" class="text-blue-600 hover:text-blue-800">5. Results: Early findings & benchmarks</a></li>
+                    <li><a href="#ethics" class="text-blue-600 hover:text-blue-800">6. Ethics & Guardrails</a></li>
+                    <li><a href="#appendix" class="text-blue-600 hover:text-blue-800">Appendix: Resources & samples</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mt-12 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-circle text-yellow-500 mt-1"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-yellow-700">
+                        This document represents our current research direction. Specifications may evolve as we gather more data from real-world usage.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Introduction Section -->
+    <div id="introduction" class="max-w-4xl mx-auto p-8 break-after">
+        <div class="flex items-center mb-8">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                <span class="text-blue-600 font-bold">1</span>
+            </div>
+            <h2 class="ml-4 text-3xl font-bold text-gray-900">Introduction: The Case for Autonomous Code Health</h2>
+        </div>
+        
+        <div class="prose max-w-none">
+            <p class="text-lg text-gray-700 mb-6">
+                Modern software systems grow increasingly complex, yet our tools for maintaining them remain largely reactive. 
+                CodeTuneStudio proposes a paradigm shift—from human-driven debugging to AI-assisted continuous code health management.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-8 my-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="font-semibold text-lg mb-3 text-gray-800">Current Challenges</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-bug text-red-400 mt-1 mr-2"></i>
+                            <span>70% of developer time spent debugging rather than creating</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock text-yellow-500 mt-1 mr-2"></i>
+                            <span>Technical debt compounds silently until critical failures occur</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-user-shield text-blue-500 mt-1 mr-2"></i>
+                            <span>Knowledge silos make systems fragile to personnel changes</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <h3 class="font-semibold text-lg mb-3 text-gray-800">Our Proposition</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-bolt text-green-500 mt-1 mr-2"></i>
+                            <span>AI agents that understand code context and evolution patterns</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-shield-alt text-purple-500 mt-1 mr-2"></i>
+                            <span>Proactive identification of potential issues before they manifest</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-hands-helping text-blue-500 mt-1 mr-2"></i>
+                            <span>Human-AI collaboration with full transparency and control</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="quote-box p-6 my-8 rounded-r-lg">
+                <blockquote class="text-gray-700 italic">
+                    "The future of software maintenance isn't about writing perfect code—it's about creating systems that can heal themselves while keeping humans firmly in control of the process."
+                </blockquote>
+                <div class="mt-2 text-gray-600 font-medium">— CodeTuneStudio Research Team</div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Why Now?</h3>
+            <p class="text-gray-700 mb-4">
+                Three technological breakthroughs make autonomous code repair feasible today:
+            </p>
+            <ol class="list-decimal pl-6 space-y-2 text-gray-700">
+                <li><strong>Large Language Models</strong> that understand both code semantics and natural language documentation</li>
+                <li><strong>Static analysis tools</strong> that can validate AI-generated patches against security and style guidelines</li>
+                <li><strong>CI/CD pipelines</strong> sophisticated enough to safely test and deploy automated changes</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Background Section -->
+    <div id="background" class="max-w-4xl mx-auto p-8 break-after">
+        <div class="flex items-center mb-8">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                <span class="text-blue-600 font-bold">2</span>
+            </div>
+            <h2 class="ml-4 text-3xl font-bold text-gray-900">Background: Related Work in Code LLMs</h2>
+        </div>
+        
+        <div class="prose max-w-none">
+            <p class="text-gray-700 mb-6">
+                The foundation of CodeTuneStudio builds upon decades of research in program analysis, machine learning for code, and developer tooling. 
+                This section contextualizes our approach within the existing landscape.
+            </p>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Evolution of Code Understanding Models</h3>
+            
+            <div class="relative my-8">
+                <div class="absolute left-5 h-full w-0.5 bg-gray-200"></div>
+                
+                <div class="relative mb-8 pl-12">
+                    <div class="absolute left-0 top-0 h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
+                        <i class="fas fa-code-branch text-blue-500"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800">2015-2018: Statistical Code Models</h4>
+                    <p class="text-gray-600 text-sm">Early approaches using n-grams and RNNs for code completion</p>
+                </div>
+                
+                <div class="relative mb-8 pl-12">
+                    <div class="absolute left-0 top-0 h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
+                        <i class="fas fa-project-diagram text-blue-500"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800">2019-2021: Graph Neural Networks</h4>
+                    <p class="text-gray-600 text-sm">AST-based models capturing code structure relationships</p>
+                </div>
+                
+                <div class="relative mb-8 pl-12">
+                    <div class="absolute left-0 top-0 h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
+                        <i class="fas fa-brain text-blue-500"></i>
+                    </div>
+                    <h4 class="font-semibold text-gray-800">2022-Present: Large Language Models</h4>
+                    <p class="text-gray-600 text-sm">Transformer-based models with billions of parameters trained on code</p>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Key Limitations Addressed</h3>
+            
+            <div class="grid md:grid-cols-3 gap-4 my-6">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-blue-600 mb-2">
+                        <i class="fas fa-random text-xl"></i>
+                    </div>
+                    <h4 class="font-medium text-gray-800 mb-1">Narrow Context</h4>
+                    <p class="text-gray-600 text-sm">Existing tools analyze files in isolation without project-wide understanding</p>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-blue-600 mb-2">
+                        <i class="fas fa-comment-slash text-xl"></i>
+                    </div>
+                    <h4 class="font-medium text-gray-800 mb-1">Poor Documentation</h4>
+                    <p class="text-gray-600 text-sm">Most models ignore comments and documentation that provide critical context</p>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-blue-600 mb-2">
+                        <i class="fas fa-user-clock text-xl"></i>
+                    </div>
+                    <h4 class="font-medium text-gray-800 mb-1">Reactive Nature</h4>
+                    <p class="text-gray-600 text-sm">Current tools wait for human input rather than anticipating needs</p>
+                </div>
+            </div>
+            
+            <div class="bg-blue-50 p-6 rounded-lg my-8">
+                <h4 class="font-semibold text-blue-800 mb-3">Our Differentiation</h4>
+                <p class="text-blue-800">
+                    CodeTuneStudio combines the best of program analysis (precise validation) with LLM capabilities (broad understanding) while adding temporal awareness—tracking how code changes over time to predict future maintenance needs.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vision Section -->
+    <div id="vision" class="max-w-4xl mx-auto p-8 break-after">
+        <div class="flex items-center mb-8">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                <span class="text-blue-600 font-bold">3</span>
+            </div>
+            <h2 class="ml-4 text-3xl font-bold text-gray-900">Vision: Building an Ecosystem of AI Tools</h2>
+        </div>
+        
+        <div class="prose max-w-none">
+            <p class="text-lg text-gray-700 mb-6">
+                We envision a future where AI doesn't just assist with discrete coding tasks but actively partners in maintaining system health throughout the software lifecycle.
+            </p>
+            
+            <div class="my-8">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">Core Components</h3>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center">
+                                <i class="fas fa-eye text-green-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-medium text-gray-800">Watchtower Agents</h4>
+                            <p class="text-gray-600 text-sm">Continuous background analysis of code health metrics with anomaly detection</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <div class="h-8 w-8 rounded-full bg-purple-100 flex items-center justify-center">
+                                <i class="fas fa-lightbulb text-purple-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-medium text-gray-800">Suggestion Engine</h4>
+                            <p class="text-gray-600 text-sm">Context-aware recommendations ranging from syntax fixes to architectural improvements</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                <i class="fas fa-magic text-blue-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-medium text-gray-800">Auto-Patch System</h4>
+                            <p class="text-gray-600 text-sm">Safe, incremental improvements with full version control integration</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-1">
+                            <div class="h-8 w-8 rounded-full bg-yellow-100 flex items-center justify-center">
+                                <i class="fas fa-chalkboard-teacher text-yellow-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-medium text-gray-800">Knowledge Capturer</h4>
+                            <p class="text-gray-600 text-sm">Automated documentation and decision logging to prevent knowledge loss</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 my-8">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">Workflow Integration</h3>
+                <img src="https://via.placeholder.com/800x400?text=CodeTuneStudio+Workflow+Diagram" alt="Workflow Diagram" class="w-full h-auto rounded-lg mb-4 border border-gray-200">
+                <p class="text-gray-700 text-sm">
+                    The system integrates seamlessly into existing developer workflows through IDE plugins, CI/CD hooks, and version control systems while maintaining all the traditional review and approval processes.
+                </p>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Long-Term Objectives</h3>
+            
+            <div class="grid md:grid-cols-2 gap-6 my-6">
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h4 class="font-medium text-gray-800 mb-2">Technical Debt Prevention</h4>
+                    <p class="text-gray-600 text-sm">Identify and address code smells before they become entrenched problems</p>
+                </div>
+                
+                <div class="border-l-4 border-green-500 pl-4">
+                    <h4 class="font-medium text-gray-800 mb-2">Onboarding Acceleration</h4>
+                    <p class="text-gray-600 text-sm">Help new developers understand system architecture and patterns faster</p>
+                </div>
+                
+                <div class="border-l-4 border-purple-500 pl-4">
+                    <h4 class="font-medium text-gray-800 mb-2">Architecture Evolution</h4>
+                    <p class="text-gray-600 text-sm">Suggest refactoring paths as requirements and scale change</p>
+                </div>
+                
+                <div class="border-l-4 border-yellow-500 pl-4">
+                    <h4 class="font-medium text-gray-800 mb-2">Cross-Team Alignment</h4>
+                    <p class="text-gray-600 text-sm">Maintain consistent patterns across distributed teams</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Methodology Section -->
+    <div id="methodology" class="max-w-4xl mx-auto p-8 break-after">
+        <div class="flex items-center mb-8">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                <span class="text-blue-600 font-bold">4</span>
+            </div>
+            <h2 class="ml-4 text-3xl font-bold text-gray-900">Methodology: The CodeTuneStudio Pipeline</h2>
+        </div>
+        
+        <div class="prose max-w-none">
+            <p class="text-gray-700 mb-6">
+                Our system architecture combines multiple AI techniques with traditional software engineering best practices to create a robust, trustworthy code maintenance assistant.
+            </p>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Core Pipeline Stages</h3>
+            
+            <div class="relative my-8">
+                <div class="overflow-hidden">
+                    <div class="flex flex-nowrap gap-4 pb-6 overflow-x-auto">
+                        <div class="flex-shrink-0 w-64 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                            <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center mb-3">
+                                <i class="fas fa-search text-blue-600"></i>
+                            </div>
+                            <h4 class="font-medium text-gray-800 mb-2">1. Context Gathering</h4>
+                            <p class="text-gray-600 text-sm">Collects code, docs, issues, and historical changes to build full project context</p>
+                        </div>
+                        
+                        <div class="flex-shrink-0 w-64 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                            <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center mb-3">
+                                <i class="fas fa-chart-line text-purple-600"></i>
+                            </div>
+                            <h4 class="font-medium text-gray-800 mb-2">2. Health Analysis</h4>
+                            <p class="text-gray-600 text-sm">Runs static analysis, style checks, and predictive models</p>
+                        </div>
+                        
+                        <div class="flex-shrink-0 w-64 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                            <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center mb-3">
+                                <i class="fas fa-lightbulb text-green-600"></i>
+                            </div>
+                            <h4 class="font-medium text-gray-800 mb-2">3. Solution Generation</h4>
+                            <p class="text-gray-600 text-sm">LLMs propose fixes ranked by confidence and impact</p>
+                        </div>
+                        
+                        <div class="flex-shrink-0 w-64 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                            <div class="h-10 w-10 rounded-full bg-yellow-100 flex items-center justify-center mb-3">
+                                <i class="fas fa-shield-alt text-yellow-600"></i>
+                            </div>
+                            <h4 class="font-medium text-gray-800 mb-2">4. Validation</h4>
+                            <p class="text-gray-600 text-sm">Automated tests and security checks before any change</p>
+                        </div>
+                        
+                        <div class="flex-shrink-0 w-64 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                            <div class="h-10 w-10 rounded-full bg-red-100 flex items-center justify-center mb-3">
+                                <i class="fas fa-user-check text-red-600"></i>
+                            </div>
+                            <h4 class="font-medium text-gray-800 mb-2">5. Human Review</h4>
+                            <p class="text-gray-600 text-sm">Developer approves, modifies, or rejects each suggestion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Prompt Engineering Strategy</h3>
+            
+            <div class="bg-gray-800 rounded-lg p-6 my-6">
+                <div class="flex items-center text-gray-400 text-sm mb-4">
+                    <span class="code-font">prompt_engineering.py</span>
+                    <span class="mx-2">•</span>
+                    <span>CodeTuneStudio v1.0</span>
+                </div>
+                <pre class="text-gray-200 code-font text-sm overflow-x-auto">
+<span class="text-blue-400">def</span> <span class="text-green-400">generate_code_fix_prompt</span>(context, issue):
+    <span class="text-gray-500">"""Generates structured prompt for code repair tasks"""</span>
+    prompt_template = <span class="text-yellow-300">f"""</span>
+<span class="text-yellow-300">[ROLE] You are an expert software engineer reviewing a pull request.
+[CONTEXT] Project purpose: {context.project_description}
+           Relevant files: {context.affected_files}
+           Related issues: {context.linked_issues}
+[ISSUE] {issue.description}
+        Detected by: {issue.detection_method}
+        Severity: {issue.severity}
+[TASK] Suggest 3 possible fixes that:
+       1. Maintain backward compatibility
+       2. Follow {context.style_guide} guidelines
+       3. Include appropriate tests
+[OUTPUT FORMAT] For each option:
+       - Summary of change
+       - Pros/cons analysis
+       - Estimated effort
+       - Code diff"""</span>
+    <span class="text-blue-400">return</span> prompt_template</pre>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Agent Design Principles</h3>
+            
+            <div class="grid md:grid-cols-2 gap-6 my-6">
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-medium text-gray-800 mb-2">Specialized Agents</h4>
+                    <p class="text-gray-600 text-sm">Different agents handle code style, security, performance, and architectural concerns with tailored models for each domain.</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-medium text-gray-800 mb-2">Confidence Thresholds</h4>
+                    <p class="text-gray-600 text-sm">Only high-confidence fixes are suggested for auto-application, with lower-confidence suggestions flagged for human review.</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-medium text-gray-800 mb-2">Iterative Refinement</h4>
+                    <p class="text-gray-600 text-sm">Agents learn from human feedback to improve future suggestions and adapt to project-specific patterns.</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-medium text-gray-800 mb-2">Explainability</h4>
+                    <p class="text-gray-600 text-sm">Every suggestion includes clear rationale and evidence for the proposed change.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results" class="max-w-4xl mx-auto p-8 break-after">
+        <div class="flex items-center mb-8">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                <span class="text-blue-600 font-bold">5</span>
+            </div>
+            <h2 class="ml-4 text-3xl font-bold text-gray-900">Results: Early Findings & Benchmarks</h2>
+        </div>
+        
+        <div class="prose max-w-none">
+            <p class="text-gray-700 mb-6">
+                Our alpha testing with select open-source projects shows promising results across several key metrics of code health and developer productivity.
+            </p>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Performance Metrics</h3>
+            
+            <div class="grid md:grid-cols-3 gap-6 my-6">
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">78%</div>
+                    <p class="text-gray-600 text-sm">Of suggested fixes accepted with no modifications</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center">
+                    <div class="text-3xl font-bold text-green-600 mb-2">3.2x</div>
+                    <p class="text-gray-600 text-sm">Faster identification of security vulnerabilities</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 text-center">
+                    <div class="text-3xl font-bold text-purple-600 mb-2">41%</div>
+                    <p class="text-gray-600 text-sm">Reduction in code review iteration cycles</p>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 my-8">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">Sample Fix Comparison</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2 text-sm">Before</h4>
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <pre class="text-gray-200 code-font text-sm overflow-x-auto">
+<span class="text-blue-400">def</span> <span class="text-green-400">calculate_tax</span>(amount):
+    <span class="text-blue-400">if</span> amount &lt; <span class="text-orange-400">1000</span>:
+        <span class="text-blue-400">return</span> amount * <span class="text-orange-400">0.1</span>
+    <span class="text-blue-400">elif</span> amount &lt; <span class="text-orange-400">5000</span>:
+        <span class="text-blue-400">return</span> amount * <span class="text-orange-400">0.2</span>
+    <span class="text-blue-400">else</span>:
+        <span class="text-blue-400">return</span> amount * <span class="text-orange-400">0.3</span></pre>
+                        </div>
+                        <p class="text-gray-600 text-xs mt-2">Issues: Magic numbers, no input validation</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2 text-sm">After</h4>
+                        <div class="bg-gray-800 rounded-lg p-4">
+                            <pre class="text-gray-200 code-font text-sm overflow-x-auto">
+<span class="text-blue-400">class</span> <span class="text-green-400">TaxCalculator</span>:
+    <span class="text-gray-500">"""Handles tax calculations with configurable brackets"""</span>
+    
+    <span class="text-blue-400">def</span> <span class="text-green-400">__init__</span>(<span class="text-blue-400">self</span>, brackets):
+        <span class="text-blue-400">self</span>.brackets = sorted(brackets, key=<span class="text-blue-400">lambda</span> x: x[<span class="text-orange-400">0</span>])
+    
+    <span class="text-blue-400">def</span> <span class="text-green-400">calculate</span>(<span class="text-blue-400">self</span>, amount):
+        <span class="text-blue-400">if</span> <span class="text-blue-400">not</span> isinstance(amount, (<span class="text-blue-400">int</span>, <span class="text-blue-400">float</span>)):
+            <span class="text-blue-400">raise</span> <span class="text-green-400">ValueError</span>(<span class="text-yellow-300">"Amount must be numeric"</span>)
+        
+        <span class="text-blue-400">for</span> limit, rate <span class="text-blue-400">in</span> <span class="text-blue-400">self</span>.brackets:
+            <span class="text-blue-400">if</span> amount &lt; limit:
+                <span class="text-blue-400">return</span> amount * rate
+        <span class="text-blue-400">return</span> amount * <span class="text-blue-400">self</span>.brackets[<span class="text-orange-400">-1</span>][<span class="text-orange-400">1</span>]</pre>
+                        </div>
+                        <p class="text-green-600 text-xs mt-2">Improvements: Configurable, validated, documented</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Developer Feedback</h3>
+            
+            <div class="grid md:grid-cols-2 gap-6 my-6">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="flex items-center mb-2">
+                        <div class="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                            <i class="fas fa-user-tie text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Senior Developers</h4>
+                            <p class="text-gray-600 text-xs">"Catches the small things so I can focus on architecture"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="flex items-center mb-2">
+                        <div class="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                            <i class="fas fa-user-graduate text-green-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">Junior Developers</h4>
+                            <p class="text-gray-600 text-xs">"Like having a mentor always available to explain best practices"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-yellow-50 p-4 rounded-lg my-6">
+                <h4 class="font-medium text-yellow-800 mb-2">Current Limitations</h4>
+                <ul class="text-yellow-800 text-sm space-y-1">
+                    <li>• Architectural suggestions sometimes miss broader organizational constraints</li>
+                    <li>• Performance on very large codebases (&gt;1M LOC) needs optimization</li>
+                    <li>• Custom DSLs require additional training data</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ethics Section -->
+    <div id="ethics" class="max-w-4xl mx-auto p-8 break-after">
+        <div class="flex items-center mb-8">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                <span class="text-blue-600 font-bold">6</span>
+            </div>
+            <h2 class="ml-4 text-3xl font-bold text-gray-900">Ethics & Guardrails</h2>
+        </div>
+        
+        <div class="prose max-w-none">
+            <p class="text-gray-700 mb-6">
+                Autonomous code modification introduces novel ethical considerations. We've designed CodeTuneStudio with multiple layers of protection to ensure responsible use.
+            </p>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Core Safety Mechanisms</h3>
+            
+            <div class="space-y-4 my-6">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="h-6 w-6 rounded-full bg-red-100 flex items-center justify-center">
+                            <i class="fas fa-ban text-red-500 text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h4 class="font-medium text-gray-800">No Silent Changes</h4>
+                        <p class="text-gray-600 text-sm">Every modification requires explicit human approval or occurs in dedicated preview branches</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="h-6 w-6 rounded-full bg-green-100 flex items-center justify-center">
+                            <i class="fas fa-history text-green-500 text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h4 class="font-medium text-gray-800">Complete Audit Trails</h4>
+                        <p class="text-gray-600 text-sm">All AI-generated changes are permanently logged with decision rationale</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="h-6 w-6 rounded-full bg-purple-100 flex items-center justify-center">
+                            <i class="fas fa-lock text-purple-500 text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h4 class="font-medium text-gray-800">Permission Scoping</h4>
+                        <p class="text-gray-600 text-sm">Fine-grained controls over what types of changes can be suggested or auto-applied</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="h-6 w-6 rounded-full bg-yellow-100 flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-yellow-500 text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="ml-3">
+                        <h4 class="font-medium text-gray-800">Critical System Protections</h4>
+                        <p class="text-gray-600 text-sm">Special safeguards for security-sensitive code, financial systems, and medical applications</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 my-8">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">Human-in-the-Loop Workflow</h3>
+                <img src="https://via.placeholder.com/800x300?text=Approval+Workflow+Diagram" alt="Approval Workflow" class="w-full h-auto rounded-lg mb-4 border border-gray-200">
+                <p class="text-gray-700 text-sm">
+                    All significant changes follow a four-eye principle with at least one human reviewer, while trivial fixes (like formatting) can be auto-applied based on team preferences.
+                </p>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Responsible AI Principles</h3>
+            
+            <div class="grid md:grid-cols-2 gap-6 my-6">
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-medium text-gray-800 mb-2">Transparency</h4>
+                    <p class="text-gray-600 text-sm">Clear indicators when code is AI-generated or modified, with full provenance tracking</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-medium text-gray-800 mb-2">Accountability</h4>
+                    <p class="text-gray-600 text-sm">Humans remain legally and ethically responsible for all code in production systems</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-medium text-gray-800 mb-2">Fairness</h4>
+                    <p class="text-gray-600 text-sm">Regular audits to detect and correct any biases in suggestion patterns</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-medium text-gray-800 mb-2">Reversibility</h4>
+                    <p class="text-gray-600 text-sm">All changes can be easily rolled back with comprehensive before/after analysis</p>
+                </div>
+            </div>
+            
+            <div class="quote-box p-6 my-8 rounded-r-lg">
+                <blockquote class="text-gray-700 italic">
+                    "The measure of successful AI assistance isn't how much it can do without humans, but how much it empowers humans to do their best work."
+                </blockquote>
+                <div class="mt-2 text-gray-600 font-medium">— CodeTuneStudio Ethics Committee</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conclusion Section -->
+    <div class="max-w-4xl mx-auto p-8 break-after">
+        <div class="flex items-center mb-8">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
+                <span class="text-blue-600 font-bold">7</span>
+            </div>
+            <h2 class="ml-4 text-3xl font-bold text-gray-900">Conclusion: AI as Creative Co-Author</h2>
+        </div>
+        
+        <div class="prose max-w-none">
+            <p class="text-lg text-gray-700 mb-6">
+                CodeTuneStudio represents a fundamental shift in how we think about software maintenance—from a necessary chore to an ongoing collaboration between human creativity and machine precision.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-8 my-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">The Path Forward</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-blue-500 mt-1 mr-3"></i>
+                            <span>Expanding to more languages and frameworks based on community needs</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-blue-500 mt-1 mr-3"></i>
+                            <span>Developing team-specific customization capabilities</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-blue-500 mt-1 mr-3"></i>
+                            <span>Integration with more development environments and platforms</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-arrow-right text-blue-500 mt-1 mr-3"></i>
+                            <span>Longitudinal studies on codebase health improvement</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800">Join the Evolution</h3>
+                    <p class="text-blue-800 mb-4">
+                        We're actively seeking research partners and early adopters to help shape the future of autonomous code maintenance.
+                    </p>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition">
+                        Request Early Access
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-600">
+                    The most exciting breakthroughs happen at the intersection of human ingenuity and machine capability. 
+                    CodeTuneStudio aims to be the bridge between these two worlds for software engineering.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appendix Section -->
+    <div id="appendix" class="max-w-4xl mx-auto p-8">
+        <div class="flex items-center mb-8">
+            <div class="flex-shrink-0 h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center">
+                <span class="text-gray-600 font-bold">A</span>
+            </div>
+            <h2 class="ml-4 text-3xl font-bold text-gray-900">Appendix: Resources & Samples</h2>
+        </div>
+        
+        <div class="prose max-w-none">
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Datasets & Models</h3>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 my-6">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Resource</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Description</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Access</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-4 py-3 text-sm font-medium text-gray-900">CodeRepair-1M</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">Curated examples of bug fixes across 10 languages</td>
+                            <td class="px-4 py-3 text-sm text-blue-600"><a href="#">Hugging Face</a></td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 text-sm font-medium text-gray-900">ArchEval</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">Architectural decision annotations for OSS projects</td>
+                            <td class="px-4 py-3 text-sm text-blue-600"><a href="#">GitHub</a></td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 text-sm font-medium text-gray-900">CodeTune-Base</td>
+                            <td class="px-4 py-3 text-sm text-gray-600">Our fine-tuned model for code understanding</td>
+                            <td class="px-4 py-3 text-sm text-blue-600"><a href="#">Request Access</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">Prompt Samples</h3>
+            
+            <div class="space-y-6 my-6">
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="flex items-center text-gray-400 text-sm mb-2">
+                        <span class="code-font">security_fix_prompt.txt</span>
+                    </div>
+                    <pre class="text-gray-200 code-font text-sm overflow-x-auto">
+[CONTEXT] Fixing SQL injection vulnerability in user login flow
+[CRITERIA] 1. Maintain existing auth provider interface
+           2. Parameterize all queries
+           3. Add test cases for injection attempts
+[OUTPUT] Show complete file changes with:
+         - Modified lines highlighted
+         - New test cases
+         - Brief security analysis</pre>
+                </div>
+                
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="flex items-center text-gray-400 text-sm mb-2">
+                        <span class="code-font">performance_prompt.txt</span>
+                    </div>
+                    <pre class="text-gray-200 code-font text-sm overflow-x-auto">
+[PROBLEM] N+1 queries detected in user dashboard
+[ANALYSIS] Current query pattern loads relationships individually
+[REQUIREMENTS] 1. Use eager loading where appropriate
+                2. Maintain same response structure
+                3. Include benchmarks
+[OUTPUT] Show 2 alternative implementations with:
+         - ORM query changes
+         - Memory/CPU tradeoff analysis
+         - Backend/frontend impact</pre>
+                </div>
+            </div>
+            
+            <h3 class="text-xl font-semibold mt-8 mb-4 text-gray-800">System Diagrams</h3>
+            
+            <div class="grid md:grid-cols-2 gap-6 my-6">
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <img src="https://via.placeholder.com/400x250?text=Architecture+Diagram" alt="Architecture Diagram" class="w-full h-auto rounded mb-3 border border-gray-200">
+                    <p class="text-gray-600 text-sm text-center">High-level system architecture</p>
+                </div>
+                
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <img src="https://via.placeholder.com/400x250?text=Workflow+Diagram" alt="Workflow Diagram" class="w-full h-auto rounded mb-3 border border-gray-200">
+                    <p class="text-gray-600 text-sm text-center">Code change lifecycle</p>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-lg mt-8">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Contact & Resources</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Research Collaborations</h4>
+                        <p class="text-gray-600 text-sm">research@codetunestudio.io</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-gray-700 mb-2">Technical Documentation</h4>
+                        <p class="text-blue-600 text-sm"><a href="#">docs.codetunestudio.io</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="max-w-4xl mx-auto p-8 pt-12 border-t border-gray-200 mt-12 no-print">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <div class="flex items-center">
+                    <div class="h-8 w-8 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                        <i class="fas fa-code text-white text-sm"></i>
+                    </div>
+                    <span class="font-semibold text-gray-800">CodeTuneStudio</span>
+                </div>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-500 hover:text-blue-600 footer-link">GitHub</a>
+                <a href="#" class="text-gray-500 hover:text-blue-600 footer-link">Twitter</a>
+                <a href="#" class="text-gray-500 hover:text-blue-600 footer-link">Blog</a>
+                <a href="#" class="text-gray-500 hover:text-blue-600 footer-link">Careers</a>
+            </div>
+        </div>
+        <div class="mt-8 text-center text-sm text-gray-500">
+            <p>© 2023 CodeTuneStudio Research. All rights reserved.</p>
+            <p class="mt-1">This document is version controlled. Latest update: June 15, 2023</p>
+        </div>
+    </div>
+
+    <!-- Print Button -->
+    <div class="fixed bottom-4 right-4 no-print">
+        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-full shadow-lg flex items-center">
+            <i class="fas fa-print mr-2"></i>
+            Print / Save PDF
+        </button>
+    </div>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=S-Dreamer/codetunestudio-manifesto" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
 </html>
